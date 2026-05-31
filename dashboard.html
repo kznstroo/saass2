@@ -15,7 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FFFFFF; }
+        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FFFFFF; overflow-x: hidden; }
         .bg-gradient-primary { background: linear-gradient(135deg, #00F2FE 0%, #FE0979 100%); }
         .surface { background-color: #18181B; border: 1px solid #27272A; }
         
@@ -65,9 +65,131 @@
             cursor: pointer;
             border: 2px solid #09090B;
         }
+
+        /* === MOBILE RESPONSIVENESS FIXES === */
+        @media (max-width: 767px) {
+            /* Global overflow prevention */
+            body, main, .tab-section { overflow-x: hidden !important; max-width: 100vw; }
+
+            /* Edição + Metadado: stack vertically, constrain phone mockup */
+            #s-edicao-metadado .flex.h-\[calc\(100vh-48px\)\] {
+                flex-direction: column !important;
+                height: auto !important;
+                overflow-y: auto !important;
+            }
+            #s-edicao-metadado .flex.h-\[calc\(100vh-48px\)\] > .flex-1 {
+                min-height: auto !important;
+                padding: 16px !important;
+            }
+            #em-phone-frame {
+                height: auto !important;
+                max-height: 520px !important;
+                width: 100% !important;
+                max-width: 300px !important;
+                margin: 0 auto !important;
+                border-radius: 28px !important;
+                border-width: 5px !important;
+            }
+            #s-edicao-metadado .w-\[400px\] {
+                width: 100% !important;
+                border-left: none !important;
+                border-top: 1px solid #27272A !important;
+            }
+
+            /* Video Editor: stack vertically, constrain preview */
+            #s-editor-video .flex.flex-col.lg\:flex-row {
+                flex-direction: column !important;
+                height: auto !important;
+            }
+            #s-editor-video .flex-1.flex.items-center.justify-center {
+                min-height: 350px !important;
+                max-height: 450px !important;
+                padding: 8px !important;
+            }
+            #videoPreviewContainer {
+                max-width: 280px !important;
+                margin: 0 auto !important;
+            }
+            #s-editor-video .w-full.lg\:w-\[380px\] {
+                width: 100% !important;
+            }
+
+            /* Personagem section: stack vertically */
+            #s-personagem.tab-section.active {
+                flex-direction: column !important;
+            }
+            #s-personagem > .flex-1 {
+                height: auto !important;
+                min-height: 50vh !important;
+            }
+            #s-personagem > aside {
+                width: 100% !important;
+                height: auto !important;
+                max-height: 50vh !important;
+            }
+
+            /* Floating Gerar Prompt button: keep it inside parent */
+            #s-personagem .absolute.bottom-6 {
+                position: relative !important;
+                bottom: auto !important;
+                left: auto !important;
+                transform: none !important;
+                margin: 12px auto !important;
+                width: fit-content !important;
+            }
+
+            /* Tables: make scrollable horizontally, fix images */
+            #s-perfis table, #s-produtos table {
+                min-width: 600px;
+            }
+            #s-perfis img, #s-produtos img {
+                width: 40px !important;
+                height: 40px !important;
+                min-width: 40px !important;
+                min-height: 40px !important;
+                flex-shrink: 0 !important;
+                object-fit: cover !important;
+                display: block !important;
+            }
+
+            /* Table header controls: stack on mobile */
+            #s-perfis .flex.items-center.justify-between.p-5,
+            #s-produtos .flex.items-center.justify-between.p-5 {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+            }
+
+            /* Comunidade: stack on mobile */
+            #s-comunidade .flex.flex-col.lg\:flex-row {
+                flex-direction: column !important;
+            }
+            #s-comunidade .w-full.lg\:w-96 {
+                width: 100% !important;
+            }
+
+            /* Content area padding reduction */
+            #other-tabs-container > .flex-1 {
+                padding: 12px !important;
+                padding-bottom: 60px !important;
+            }
+            #other-tabs-container > header {
+                padding: 12px 16px !important;
+            }
+
+            /* KPI grid: force single column */
+            .grid.grid-cols-1.md\:grid-cols-4 {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Prompts Validados grid: force responsive */
+            #s-prompts-validados .grid.grid-cols-2.md\:grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-sm relative">
+<body class="flex h-screen overflow-hidden text-sm relative overflow-x-hidden">
 
     <!-- MOBILE OVERLAY -->
     <div id="mobile-overlay" class="fixed inset-0 bg-black/80 z-40 hidden md:hidden"></div>
@@ -166,7 +288,7 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 flex flex-col min-w-0 bg-[#09090B] overflow-hidden h-full relative">
+    <main class="flex-1 flex flex-col min-w-0 bg-[#09090B] overflow-hidden overflow-x-hidden h-full relative">
         <!-- GLOBAL MOBILE HEADER -->
         <div class="md:hidden flex items-center justify-between p-4 border-b border-[#18181B] bg-black shrink-0">
             <img src="assets/images/logo.png" alt="Vyralize.ai" class="h-8 object-contain">
@@ -434,7 +556,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <div class="flex items-center gap-4">
-                                            <img src="https://img.kalocdn.com/tiktok.creator/6948816199434273798/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm flex-shrink-0">
+                                            <div class="w-10 h-10 flex-shrink-0 relative"><img src="https://img.kalocdn.com/tiktok.creator/6948816199434273798/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 items-center justify-center text-zinc-500" style="display:none"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/></svg></div></div>
                                             <div>
                                                 <p class="text-xs font-bold text-zinc-100 group-hover:text-[#00F2FE] transition-colors flex items-center gap-1">@lealrecomenda <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" class="text-blue-500"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>
                                                 <p class="text-[10px] text-zinc-500 mt-0.5">Leal Recomenda</p>
@@ -473,7 +595,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <div class="flex items-center gap-4">
-                                            <img src="https://img.kalocdn.com/tiktok.creator/6839491631235597318/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm flex-shrink-0">
+                                            <div class="w-10 h-10 flex-shrink-0 relative"><img src="https://img.kalocdn.com/tiktok.creator/6839491631235597318/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 items-center justify-center text-zinc-500" style="display:none"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/></svg></div></div>
                                             <div>
                                                 <p class="text-xs font-bold text-zinc-100 group-hover:text-[#00F2FE] transition-colors flex items-center gap-1">@sonizroik <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" class="text-blue-500"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>
                                                 <p class="text-[10px] text-zinc-500 mt-0.5">Soni</p>
@@ -512,7 +634,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <div class="flex items-center gap-4">
-                                            <img src="https://img.kalocdn.com/tiktok.creator/6983387414472049670/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm flex-shrink-0">
+                                            <div class="w-10 h-10 flex-shrink-0 relative"><img src="https://img.kalocdn.com/tiktok.creator/6983387414472049670/avatar_medium.png" class="w-10 h-10 rounded-full object-cover border border-[#27272A] bg-zinc-900 shadow-sm" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 items-center justify-center text-zinc-500" style="display:none"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/></svg></div></div>
                                             <div>
                                                 <p class="text-xs font-bold text-zinc-100 group-hover:text-[#00F2FE] transition-colors flex items-center gap-1">@garcia_indica <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" class="text-blue-500"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>
                                                 <p class="text-[10px] text-zinc-500 mt-0.5">Garcia</p>
@@ -860,7 +982,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <div class="flex items-center gap-4">
-                                            <img src="https://img.kalocdn.com/tiktok.product/1734130764631541131/cover.png" class="w-12 h-12 rounded object-cover border border-[#27272A] bg-zinc-900 shadow-sm flex-shrink-0">
+                                            <div class="w-12 h-12 flex-shrink-0 relative"><img src="https://img.kalocdn.com/tiktok.product/1734130764631541131/cover.png" class="w-12 h-12 rounded object-cover border border-[#27272A] bg-zinc-900 shadow-sm" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="w-12 h-12 rounded bg-zinc-800 border border-zinc-700 items-center justify-center text-zinc-500" style="display:none"><svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg></div></div>
                                             <div class="max-w-[280px]">
                                                 <p class="text-xs font-semibold text-zinc-100 line-clamp-2 leading-snug group-hover:text-[#00F2FE] transition-colors" title="Coberdrom Casal Queen Sherpa Edredrom Pele de Carneiro 2,40m x 2,20m">Coberdrom Casal Queen Sherpa Edredrom Pele de Carneiro 2,40m x 2,20m</p>
                                                 <p class="text-[10px] text-zinc-500 mt-1 font-medium">R$129,00</p>
@@ -894,7 +1016,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <div class="flex items-center gap-4">
-                                            <img src="assets/products/jacket.png" class="w-12 h-12 rounded object-cover border border-[#27272A] bg-zinc-900 shadow-sm flex-shrink-0">
+                                            <div class="w-12 h-12 flex-shrink-0 relative"><img src="assets/products/jacket.png" class="w-12 h-12 rounded object-cover border border-[#27272A] bg-zinc-900 shadow-sm" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="w-12 h-12 rounded bg-zinc-800 border border-zinc-700 items-center justify-center text-zinc-500" style="display:none"><svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/></svg></div></div>
                                             <div class="max-w-[280px]">
                                                 <p class="text-xs font-semibold text-zinc-100 line-clamp-2 leading-snug group-hover:text-[#00F2FE] transition-colors" title="Jaqueta Puffer Bobojaco Nylon Impermeável com Bolso e Capuz removivel">Jaqueta Puffer Bobojaco Nylon Impermeável com Bolso e Capuz removivel</p>
                                                 <p class="text-[10px] text-zinc-500 mt-1 font-medium">R$51,90 - R$56,18</p>
@@ -1200,17 +1322,17 @@
 
                                                             <!-- ABA: EDITOR DE VÍDEO -->
             <section id="s-editor-video" class="tab-section hidden">
-                <div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-140px)]">
+                <div class="flex flex-col lg:flex-row gap-4 md:gap-6 h-auto lg:h-[calc(100vh-140px)]">
                     <!-- LEFT: 9:16 Preview -->
-                    <div class="flex-1 flex items-center justify-center bg-black/40 rounded-2xl border border-[#27272A] p-4 min-h-0">
-                        <div id="videoPreviewContainer" class="relative bg-black rounded-xl overflow-hidden shadow-2xl border border-zinc-800" style="aspect-ratio:9/16; height:100%; max-height:100%;">
+                    <div class="flex-1 flex items-center justify-center bg-black/40 rounded-2xl border border-[#27272A] p-4 min-h-[300px] lg:min-h-0">
+                        <div id="videoPreviewContainer" class="relative bg-black rounded-xl overflow-hidden shadow-2xl border border-zinc-800 w-full max-w-[320px] lg:max-w-none mx-auto" style="aspect-ratio:9/16; height:100%; max-height:100%;">
                             <video id="mainVideo" class="w-full h-full object-cover" playsinline></video>
                             <!-- Draggable Caption -->
                             <div id="draggableCaption" class="absolute text-white font-bold text-2xl cursor-move select-none px-2 py-1 rounded" style="text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; width: 90%; max-width: 90%; text-align: center; white-space: normal; word-wrap: break-word; left: 5%; top: 50%;"></div>
                             <!-- Play overlay (Hidden by default) -->
-                            <div id="videoPlayOverlay" class="absolute inset-0 flex items-center justify-center bg-black/60 cursor-pointer transition-opacity hidden" onclick="document.getElementById('mainVideo').play()">
-                                <div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                            <div id="videoPlayOverlay" class="absolute inset-0 flex items-center justify-center bg-black/60 cursor-pointer transition-opacity hidden z-20" onclick="document.getElementById('mainVideo').play()">
+                                <div class="w-14 h-14 min-w-[56px] min-h-[56px] max-w-[56px] max-h-[56px] rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" class="w-6 h-6 flex-shrink-0"><polygon points="10 8 16 12 10 16 10 8"/></svg>
                                 </div>
                             </div>
                             <!-- No video placeholder -->
@@ -1899,12 +2021,12 @@
 
                                                             <!-- ABA: EDIÇÃO + METADADO -->
             <section id="s-edicao-metadado" class="tab-section hidden" style="display:none;">
-                <div class="flex h-[calc(100vh-48px)] overflow-hidden">
+                <div class="flex flex-col md:flex-row h-auto md:h-[calc(100vh-48px)] overflow-y-auto md:overflow-hidden">
 
                     <!-- CENTER: Preview Canvas -->
-                    <div class="flex-1 flex items-center justify-center bg-[#0e0e11] relative">
+                    <div class="flex-1 flex items-center justify-center bg-[#0e0e11] relative p-4 md:p-0 min-h-[400px] md:min-h-0">
                         <!-- Phone Frame -->
-                        <div id="em-phone-frame" class="relative aspect-[9/16] h-[600px] bg-black rounded-[40px] shadow-2xl border-[8px] border-zinc-800 overflow-hidden flex flex-col">
+                        <div id="em-phone-frame" class="relative aspect-[9/16] h-[500px] md:h-[600px] max-w-[300px] md:max-w-none w-full mx-auto bg-black rounded-[28px] md:rounded-[40px] shadow-2xl border-[5px] md:border-[8px] border-zinc-800 overflow-hidden flex flex-col">
                             
                             <!-- TikTok Safe Zone Spacer (search bar + FYP/Following tabs) -->
                             <div class="flex-shrink-0 h-[72px]"></div>
@@ -1941,7 +2063,7 @@
                     </div>
 
                     <!-- RIGHT SIDEBAR: Controls -->
-                    <div class="w-[400px] bg-[#0e0e11] border-l border-zinc-800 overflow-y-auto custom-scrollbar flex flex-col">
+                    <div class="w-full md:w-[400px] bg-[#0e0e11] border-t md:border-t-0 md:border-l border-zinc-800 overflow-y-auto custom-scrollbar flex flex-col flex-shrink-0">
                         
                         <!-- Header -->
                         <div class="px-6 pt-6 pb-4 border-b border-zinc-800">
@@ -2080,27 +2202,26 @@
 
                                                             <!-- ABA 4: COMUNIDADE -->
             <section id="s-comunidade" class="tab-section hidden h-full">
-                <div class="flex flex-col lg:flex-row h-[calc(100vh-140px)] gap-8 p-2 lg:p-6">
+                <div class="flex flex-col lg:flex-row h-auto lg:h-[calc(100vh-140px)] gap-4 lg:gap-8 p-2 lg:p-6">
                     
                     <!-- Main Video Content -->
-                    <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 lg:pr-4">
+                    <div id="comunidade-main-player" class="flex-1 overflow-y-auto custom-scrollbar pr-0 lg:pr-4">
                         <!-- Custom Player Container -->
                         <div class="relative w-full rounded-2xl overflow-hidden bg-black aspect-video shadow-2xl border border-[#27272A] group">
-
-                            
                             <!-- Iframe -->
                             <iframe id="main-video-player"
-                                src="https://www.youtube-nocookie.com/embed/nKIMcwtwY4g?controls=1&rel=0&modestbranding=1" 
+                                src="https://www.youtube-nocookie.com/embed/nKIMcwtwY4g?controls=1&rel=0&modestbranding=1&playsinline=1" 
                                 class="w-full h-full relative z-0" 
                                 frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen
+                                style="min-height: 200px;">
                             </iframe>
                         </div>
 
                         <!-- Video Info -->
-                        <div class="mt-6 pb-6">
-                            <h1 id="main-video-title" class="text-xl lg:text-2xl font-bold text-white">Tiktok Shop CURSO COMPLETO | Como Vender No Tiktok Shop</h1>
+                        <div class="mt-4 lg:mt-6 pb-4 lg:pb-6">
+                            <h1 id="main-video-title" class="text-lg lg:text-2xl font-bold text-white">Tiktok Shop CURSO COMPLETO | Como Vender No Tiktok Shop</h1>
                         </div>
                     </div>
 
@@ -2221,8 +2342,14 @@
             <!-- SCRIPTS DE AUTOMAÇÃO DA AULA -->
             <script>
                 function changeClass(videoId, title, element) {
-                    // Update Iframe
-                    document.getElementById('main-video-player').src = "https://www.youtube-nocookie.com/embed/" + videoId + "?controls=1&rel=0&modestbranding=1&autoplay=1";
+                    if (window.innerWidth < 1024) {
+                        openMobileLightbox(videoId, title);
+                        return; // Stop here, no need to update the background player state
+                    }
+
+                    // Update Iframe with autoplay + playsinline for desktop
+                    const iframe = document.getElementById('main-video-player');
+                    iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?controls=1&rel=0&modestbranding=1&autoplay=1&playsinline=1";
                     
                     // Update Title
                     document.getElementById('main-video-title').innerText = title;
@@ -2267,6 +2394,47 @@
                     
                     const overlay = element.querySelector('.active-overlay');
                     if (overlay) overlay.classList.remove('hidden');
+                }
+
+                // Mobile lightbox: open video in fullscreen modal on small screens
+                function openMobileLightbox(videoId, title) {
+                    // Remove any existing lightbox first
+                    const existing = document.getElementById('video-lightbox-modal');
+                    if (existing) existing.remove();
+
+                    const modal = document.createElement('div');
+                    modal.id = 'video-lightbox-modal';
+                    modal.className = 'fixed inset-0 z-[9999] bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center p-4';
+                    modal.innerHTML = `
+                        <button onclick="closeMobileLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-zinc-800/80 border border-zinc-700 flex items-center justify-center text-white hover:bg-zinc-700 transition-colors" aria-label="Fechar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                        <div class="w-full max-w-lg aspect-video rounded-2xl overflow-hidden shadow-2xl border border-zinc-800">
+                            <iframe src="https://www.youtube-nocookie.com/embed/${videoId}?controls=1&rel=0&modestbranding=1&autoplay=1&playsinline=1" 
+                                class="w-full h-full" frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen></iframe>
+                        </div>
+                        <p class="text-white text-sm font-bold mt-4 text-center px-4 max-w-lg">${title}</p>
+                    `;
+                    // Close on backdrop click
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === modal) closeMobileLightbox();
+                    });
+                    document.body.appendChild(modal);
+                    // Prevent background scroll
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeMobileLightbox() {
+                    const modal = document.getElementById('video-lightbox-modal');
+                    if (modal) {
+                        // Stop video by clearing iframe src before removing
+                        const iframe = modal.querySelector('iframe');
+                        if (iframe) iframe.src = '';
+                        modal.remove();
+                    }
+                    document.body.style.overflow = '';
                 }
             </script>
 
@@ -3232,11 +3400,29 @@
 
         // --- 6. INITIALIZATION ---
         document.addEventListener('DOMContentLoaded', () => {
-            if (localStorage.getItem('shopfacil_user') !== 'admin') {
+            const isAdmin = localStorage.getItem('shopfacil_user') === 'admin';
+            if (!isAdmin) {
+                // Hide admin-only sidebar tabs: Dashboard and Indique e Ganhe
                 const dashLink = document.getElementById('nav-dashboard-link');
                 if (dashLink) dashLink.style.display = 'none';
-                const editorLink = document.querySelector('[data-tab="editor-video"]');
-                if (editorLink) setTimeout(() => editorLink.click(), 100);
+                const indiqueLink = document.getElementById('nav-indique');
+                if (indiqueLink) indiqueLink.style.display = 'none';
+                // Hide the entire Dashboard section from rendering
+                const dashSection = document.getElementById('s-dashboard');
+                if (dashSection) { dashSection.style.display = 'none'; dashSection.classList.remove('active'); dashSection.classList.add('hidden'); }
+                // Hide the notification bell (sales data is admin-only)
+                const bellBtn = document.getElementById('bell-button');
+                if (bellBtn) bellBtn.closest('.relative').style.display = 'none';
+                // Hide the global toast container (sales toasts are admin-only)
+                const toastC = document.getElementById('toast-container');
+                if (toastC) toastC.style.display = 'none';
+                // Mark non-admin so sales engine doesn't fire
+                window.__shopfacilIsAdmin = false;
+                // Default non-admin users to Criar Personagem tab
+                const personagemLink = document.querySelector('[data-tab="personagem"]');
+                if (personagemLink) setTimeout(() => personagemLink.click(), 100);
+            } else {
+                window.__shopfacilIsAdmin = true;
             }
             renderBuilder();
             resetBuilder();
@@ -3768,6 +3954,8 @@
 
         // --- SEED INITIAL NOTIFICATION HISTORY (staggered timestamps) ---
         (function seedNotificationHistory() {
+            // Only seed notification history for admin users
+            if (localStorage.getItem('shopfacil_user') !== 'admin') return;
             const seedData = [
                 { name: 'Ana P.', product: 'Luminária RGB LED', comm: 5.00, minutesAgo: 3 },
                 { name: 'Lucas M.', product: 'Camisa Branca Tech Daily', comm: 4.10, minutesAgo: 7 },
@@ -3920,8 +4108,10 @@
                 notificationInProgress = false;
             }
             
-            // Schedule the NEXT sale (fresh random delay each time)
-            scheduleSale();
+            // Schedule the NEXT sale (fresh random delay each time) — only for admins
+            if (window.__shopfacilIsAdmin !== false) {
+                scheduleSale();
+            }
         }
 
         // --- SCHEDULER: 3.5min to 6min between sales ---
@@ -3934,8 +4124,10 @@
         syncMetricsDOM();
         renderChart('Hoje');
 
-        // First sale after a realistic initial delay (45-90 seconds)
-        setTimeout(triggerFakeSale, Math.floor(Math.random() * (90000 - 45000 + 1) + 45000));
+        // First sale after a realistic initial delay (45-90 seconds) — ADMIN ONLY
+        if (localStorage.getItem('shopfacil_user') === 'admin') {
+            setTimeout(triggerFakeSale, Math.floor(Math.random() * (90000 - 45000 + 1) + 45000));
+        }
 
         // =============================================
         // EDIÇÃO + METADADO ENGINE

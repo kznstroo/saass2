@@ -117,7 +117,7 @@
 
                 localStorage.setItem('shopfacil_session', 'active');
                 localStorage.setItem('user_data', JSON.stringify({ name: isAdmin ? 'Admin' : 'VIP User', email: email }));
-                localStorage.setItem('shopfacil_user', 'admin'); // Both get admin access to the dashboard
+                localStorage.setItem('shopfacil_user', isAdmin ? 'admin' : 'regular');
 
                 setTimeout(() => {
                     window.location.href = 'dashboard.html';
